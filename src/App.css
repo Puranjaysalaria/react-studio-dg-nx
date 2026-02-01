@@ -11,6 +11,11 @@ body,
   background-color: black;
   color: whitesmoke;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 main {
@@ -219,4 +224,180 @@ main:has(#section-2 .title[img-title="kennedy"]:hover) .images #kennedy {
 main:has(#section-2 .title[img-title="opera"]:hover) .images #opera {
   opacity: 1;
   background-color: rgb(176, 4, 4);
+}
+
+/* Enhanced UI Effects */
+.nav-elem {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-elem:hover {
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+#section-1 h1 {
+  background: linear-gradient(45deg, #fff, #00ffff, #fff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-text 5s ease infinite;
+}
+
+@keyframes gradient-text {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.title h1 {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.title:hover h1 {
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  letter-spacing: 0.05em;
+}
+
+/* Scanline effect */
+#canvas-elem::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(0, 255, 255, 0.03) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 10;
+  animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  #section-1 {
+    --gap: 3rem;
+  }
+
+  #section-1 h1 {
+    font-size: 3.5rem;
+  }
+
+  #section-2 .titles {
+    padding-left: 3rem;
+    margin-block: 5rem;
+  }
+
+  #section-2 .titles .title h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #section-1 {
+    --gap: 2rem;
+  }
+
+  #section-1 nav {
+    padding: 1rem 1.5rem;
+    padding-top: 2rem;
+  }
+
+  #section-1 nav svg {
+    max-width: 3rem;
+  }
+
+  #section-1 .middle {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  #section-1 .middle .left,
+  #section-1 .middle .right {
+    width: 100%;
+  }
+
+  #section-1 .middle .left {
+    padding-block: 3rem;
+    justify-content: center;
+  }
+
+  #section-1 h1 {
+    font-size: 2.5rem;
+    text-align: center;
+  }
+
+  #section-1 .bottom {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1.5rem;
+  }
+
+  #section-1 .bottom .left,
+  #section-1 .bottom .right {
+    width: 100%;
+  }
+
+  #section-1 .bottom .right p {
+    font-size: 0.9rem;
+  }
+
+  #section-1 .first-line,
+  #section-1 .second-line {
+    display: none;
+  }
+
+  #section-2 .titles {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    margin-block: 3rem;
+  }
+
+  #section-2 .titles .title {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1.5rem;
+  }
+
+  #section-2 .titles .title h1 {
+    font-size: 2rem;
+  }
+
+  #section-2 .titles .title small {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #section-1 h1 {
+    font-size: 2rem;
+  }
+
+  #section-2 .titles .title h1 {
+    font-size: 1.5rem;
+  }
+
+  .nav-elem {
+    font-size: 0.8rem;
+  }
 }

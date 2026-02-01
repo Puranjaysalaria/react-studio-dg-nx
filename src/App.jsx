@@ -1,24 +1,36 @@
-import './App.css'
-import Dog from './components/Dog'
-import { Canvas } from '@react-three/fiber'
+import "./App.css";
+import Dog from "./components/Dog";
+import { Canvas } from "@react-three/fiber";
+import { Suspense, useState } from "react";
+import Loader, { LoaderHTML } from "./components/Loader";
+import Cursor from "./components/Cursor";
+import Particles from "./components/Particles";
+import Effects from "./components/Effects";
+import ScrollIndicator from "./components/ScrollIndicator";
+import useSmoothScroll from "./hooks/useSmoothScroll";
 
 function App() {
+  const [isLoaded, setIsLoaded] = useState(false);
 
+  // Initialize smooth scroll
+  useSmoothScroll();
 
   return (
     <>
+      {!isLoaded && <Loader onLoadComplete={() => setIsLoaded(true)} />}
+      <Cursor />
       <main>
         <div className="images">
-          <img id='tomorrowland' src="/tommorowland.png" alt="" />
-          <img id='navy-pier' src="/navy-pier.png" alt="" />
-          <img id='msi-chicago' src="/msi-chicago.png" alt="" />
-          <img id='phone' src="/phone.png" alt="" />
-          <img id='kikk' src="/kikk.png" alt="" />
-          <img id='kennedy' src="/kennedy.png" alt="" />
-          <img id='opera' src="/opera.png" alt="" />
+          <img id="tomorrowland" src="/tommorowland.png" alt="" />
+          <img id="navy-pier" src="/navy-pier.png" alt="" />
+          <img id="msi-chicago" src="/msi-chicago.png" alt="" />
+          <img id="phone" src="/phone.png" alt="" />
+          <img id="kikk" src="/kikk.png" alt="" />
+          <img id="kennedy" src="/kennedy.png" alt="" />
+          <img id="opera" src="/opera.png" alt="" />
         </div>
         <Canvas
-          id='canvas-elem'
+          id="canvas-elem"
           style={{
             height: "100vh",
             width: "100vw",
@@ -26,13 +38,22 @@ function App() {
             top: 0,
             left: 0,
             zIndex: 1,
-          }} >
-          <Dog />
+          }}
+        >
+          <Suspense fallback={<LoaderHTML />}>
+            <Dog />
+            <Particles count={2000} />
+            <Effects />
+          </Suspense>
         </Canvas>
-        <section id='section-1' >
+        <section id="section-1">
           <nav>
             <div className="nav-elem">
-              <svg xmlns="http://www.w3.org/2000/svg" fill='white' viewBox="0 0 401.23099 116.838">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="white"
+                viewBox="0 0 401.23099 116.838"
+              >
                 <path d="M97.9212,84.4793c0-13.21301-7.2132-23.3924-25.54961-23.3924h-19.6172v46.7851h19.6172c18.3364,0,25.54961-10.1797,25.54961-23.3927Zm-13.3478,0c0,9.2356-5.1908,12.6737-12.404,12.6737h-6.6739v-25.3474h6.6739c7.2132,0,12.404,3.4381,12.404,12.6737Z"></path>
                 <path d="M100.972,107.872h37.078v-10.6516h-24.33701v-8.0222h21.37v-10.112h-21.37v-7.348h23.73v-10.6513h-36.47099v46.7851Z"></path>
                 <path d="M181.211,77.3335c0-11.7973-7.55-16.2466-19.28-16.2466h-20.29199v46.7851h12.741v-14.2919h7.55099c11.73,0,19.28-4.4493,19.28-16.2466Zm-13.213,0c0,4.5841-2.157,6.47169-7.34801,6.47169h-6.26999v-12.9434h6.26999c5.19101,0,7.34801,1.8876,7.34801,6.4717Z"></path>
@@ -59,7 +80,10 @@ function App() {
           </nav>
           <div className="middle">
             <div className="left">
-              <h1>WE <br /> Make <br /> Good <br />Shit</h1>
+              <h1>
+                WE <br /> Make <br /> Good <br />
+                Shit
+              </h1>
             </div>
             <div className="right"></div>
           </div>
@@ -77,8 +101,9 @@ function App() {
           <div className="first-line"></div>
           <div className="second-line"></div>
 
+          <ScrollIndicator />
         </section>
-        <section id='section-2' >
+        <section id="section-2">
           <div className="titles">
             <div img-title="tomorrowland" className="title">
               <small>2020 - ONGOING</small>
@@ -90,7 +115,7 @@ function App() {
             </div>
             <div img-title="msi-chicago" className="title">
               <small>2020 - ONGOING</small>
-              <h1>  MSI Chicago</h1>
+              <h1> MSI Chicago</h1>
             </div>
             <div img-title="phone" className="title">
               <small>2020 - ONGOING</small>
@@ -109,13 +134,11 @@ function App() {
               <h1>Royal Opera Of Wallonia</h1>
             </div>
           </div>
-
-
         </section>
-        <section id='section-3' ></section>
+        <section id="section-3"></section>
       </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
