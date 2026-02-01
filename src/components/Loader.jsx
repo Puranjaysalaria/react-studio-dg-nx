@@ -3,21 +3,21 @@ import { Html, useProgress } from "@react-three/drei";
 import gsap from "gsap";
 import "./Loader.css";
 
+const bootMessages = [
+  "> INITIALIZING SYSTEMS...",
+  "> LOADING 3D ASSETS...",
+  "> COMPILING SHADERS...",
+  "> LOADING TEXTURES...",
+  "> INITIALIZING AUDIO ENGINE...",
+  "> PREPARING SCENE...",
+  "> CALIBRATING CAMERA...",
+  "> SYSTEM READY",
+];
+
 const Loader = ({ onLoadComplete }) => {
   const { progress, active } = useProgress();
   const [displayProgress, setDisplayProgress] = useState(0);
   const [bootSequence, setBootSequence] = useState([]);
-
-  const bootMessages = [
-    "> INITIALIZING SYSTEMS...",
-    "> LOADING 3D ASSETS...",
-    "> COMPILING SHADERS...",
-    "> LOADING TEXTURES...",
-    "> INITIALIZING AUDIO ENGINE...",
-    "> PREPARING SCENE...",
-    "> CALIBRATING CAMERA...",
-    "> SYSTEM READY",
-  ];
 
   useEffect(() => {
     // Animate progress number
